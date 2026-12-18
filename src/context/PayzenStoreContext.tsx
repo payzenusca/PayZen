@@ -33,7 +33,7 @@ import {
 } from '../data/payzenData';
 import { auth, db, googleProvider, handleFirestoreError, OperationType } from '../firebase';
 
-const BOOTSTRAP_ADMIN_EMAIL = 'ashrafali423@gmail.com';
+const BOOTSTRAP_ADMIN_EMAIL = 'sales@payzenusca.com';
 
 export type SubmissionStatusValue = 'new' | 'reviewing' | 'contacted' | 'approved' | 'archived';
 

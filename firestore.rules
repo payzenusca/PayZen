@@ -49,7 +49,7 @@ service cloud.firestore {
     // Admin RBAC: strictly requires verified email + either bootstrapped owner email or /admins/{uid}
     function isAdmin() {
       return isVerifiedUser() && (
-        request.auth.token.email == 'ashrafali423@gmail.com'
+        request.auth.token.email == 'sales@payzenusca.com'
         || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
