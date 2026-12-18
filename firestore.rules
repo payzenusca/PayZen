@@ -347,7 +347,7 @@ service cloud.firestore {
     match /submissions/{referenceId} {
       // Strictly admin-only reads to protect merchant PII
       allow get: if isVerifiedUser() && isValidReferenceId(referenceId) && isAdmin();
-      allow list: if isVerifiedUser() && resource.data.referenceId is string && isAdmin();
+      allow list: if isVerifiedUser() && isAdmin();
 
       // Public intake create: forced 'new' status, empty adminNotes, atomic companion status doc
       allow create: if isValidReferenceId(referenceId)
@@ -423,6 +423,14 @@ service cloud.firestore {
         && isValidId(userId)
         && userId != request.auth.uid
         && isAdmin();
+    }
+
+    // =========================================================
+    // 8. Startup Connection Probe (Read-Only Single Doc)
+    // =========================================================
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
     }
   }
 }
